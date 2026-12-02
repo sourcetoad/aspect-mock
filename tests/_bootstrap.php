@@ -9,5 +9,4 @@ $kernel = \AspectMock\Kernel::getInstance();
 $kernel->init([
     'cacheDir' => __DIR__.'/_data/cache',
     'includePaths' => [__DIR__.'/_data/demo'],
-    'interceptFunctions' => true
 ]);

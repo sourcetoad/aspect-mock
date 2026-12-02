@@ -6,6 +6,8 @@ class testDoubleTest extends \Codeception\PHPUnit\TestCase
 {
     use demo\WorkingTrait;
 
+    protected $any;
+
     protected function _tearDown()
     {
         test::clean();

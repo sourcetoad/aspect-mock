@@ -36,45 +36,45 @@ class Anything implements Undefined, \ArrayAccess, \Iterator
         return new Anything($this->className);
     }
 
-    public function offsetExists($offset)
+    public function offsetExists($offset): bool
     {
         return false;
     }
 
-    public function offsetGet($offset)
+    public function offsetGet($offset): mixed
     {
         return new Anything($this->className);
     }
 
 
-    public function offsetSet($offset, $value)
+    public function offsetSet($offset, $value): void
     {
     }
 
-    public function offsetUnset($offset)
+    public function offsetUnset($offset): void
     {
     }
 
-    public function current()
-    {
-        return null;
-    }
-
-    public function next()
-    {
-    }
-
-    public function key()
+    public function current(): mixed
     {
         return null;
     }
 
-    public function valid()
+    public function next(): void
+    {
+    }
+
+    public function key(): mixed
+    {
+        return null;
+    }
+
+    public function valid(): bool
     {
         return false;
     }
 
-    public function rewind()
+    public function rewind(): void
     {
     }
 
