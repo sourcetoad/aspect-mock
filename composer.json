@@ -13,7 +13,7 @@
         }
     },
     "require": {
-        "php": "^8.4",
+        "php": "^8.5",
         "goaop/framework": "dev-master",
         "phpunit/phpunit": "^10.0 || ^11.0 || ^13.0",
         "symfony/finder": ">=4.4"

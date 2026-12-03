@@ -4,6 +4,8 @@ use AspectMock\Proxy\ClassProxy;
 use AspectMock\Test as test;
 class ClassProxyTest extends \Codeception\PHPUnit\TestCase {
 
+    protected ClassProxy $class;
+
     public function testSimpleClassValidations()
     {
         $class = test::double('demo\UserModel');

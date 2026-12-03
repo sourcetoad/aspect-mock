@@ -6,7 +6,7 @@ class ArgumentsFormatter
 
     static function toString($args)
     {
-        return implode(',',array_map('self::format', $args));
+        return implode(',', array_map(self::format(...), $args));
     }
 
     protected static function format($arg)

@@ -3,13 +3,10 @@ namespace AspectMock;
 
 use AspectMock\Core\Registry;
 use AspectMock\Intercept\BeforeMockTransformer;
-use Go\Core\AdviceMatcher;
 use Go\Core\AspectContainer;
 use Go\Core\AspectKernel;
-use Go\Core\CachedAspectLoader;
 use Go\Instrument\ClassLoading\CachePathManager;
 use Go\Instrument\ClassLoading\SourceTransformingLoader;
-use Go\Instrument\Transformer\CachingTransformer;
 use Go\Instrument\Transformer\FilterInjectorTransformer;
 use Go\Instrument\Transformer\MagicConstantTransformer;
 use Symfony\Component\Finder\Finder;
@@ -31,7 +28,7 @@ class Kernel extends AspectKernel
         parent::init($options);
     }
 
-    protected function configureAop(AspectContainer $container)
+    protected function configureAop(AspectContainer $container): void
     {
         Registry::setMocker(new Core\Mocker);
     }
@@ -61,24 +58,31 @@ class Kernel extends AspectKernel
         include FilterInjectorTransformer::rewrite($file);
     }
 
-    protected function registerTransformers(): array
+    /**
+     * Replaces goaop's weaving with the mock hook injection; AspectMock registers no aspects.
+     */
+    protected function registerTransformerServices(AspectContainer $container): void
     {
-        $cachePathManager = $this->getContainer()->getService(CachePathManager::class);
+        $container->addLazyService(
+            FilterInjectorTransformer::class,
+            function (AspectContainer $container): FilterInjectorTransformer {
+                SourceTransformingLoader::ensureRegistered($container);
 
-        $sourceTransformers = [
-            new FilterInjectorTransformer($this, SourceTransformingLoader::getId(), $cachePathManager),
-            new MagicConstantTransformer($this),
-            new BeforeMockTransformer(
-                $this,
-                $this->getContainer()->getService(AdviceMatcher::class),
-                $cachePathManager,
-                $this->getContainer()->getService(CachedAspectLoader::class)
-            )
-        ];
-
-        return [
-            new CachingTransformer($this, $sourceTransformers, $cachePathManager)
-        ];
+                return new FilterInjectorTransformer(
+                    $this,
+                    SourceTransformingLoader::getId(),
+                    $container->getService(CachePathManager::class),
+                );
+            },
+        );
+        $container->addLazyService(
+            MagicConstantTransformer::class,
+            fn(): MagicConstantTransformer => new MagicConstantTransformer($this),
+        );
+        $container->addLazyService(
+            BeforeMockTransformer::class,
+            fn(): BeforeMockTransformer => new BeforeMockTransformer($this),
+        );
     }
 }
 

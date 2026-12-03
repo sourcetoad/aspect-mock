@@ -60,7 +60,7 @@ class FuncProxy
     /**
      * @param null|array $params
      */
-    public function verifyInvoked(array $params = null)
+    public function verifyInvoked(?array $params = null)
     {
         $this->funcVerifier->verifyInvoked($this->func, $params);
     }
@@ -68,7 +68,7 @@ class FuncProxy
     /**
      * @param null|array $params
      */
-    public function verifyInvokedOnce(array $params = null)
+    public function verifyInvokedOnce(?array $params = null)
     {
         $this->funcVerifier->verifyInvokedMultipleTimes($this->func, 1, $params);
     }
@@ -76,7 +76,7 @@ class FuncProxy
     /**
      * @param null|array $params
      */
-    public function verifyNeverInvoked(array $params = null)
+    public function verifyNeverInvoked(?array $params = null)
     {
         $this->funcVerifier->verifyNeverInvoked($this->func, $params);
     }
@@ -85,7 +85,7 @@ class FuncProxy
      * @param int        $times
      * @param null|array $params
      */
-    public function verifyInvokedMultipleTimes($times, array $params = null)
+    public function verifyInvokedMultipleTimes($times, ?array $params = null)
     {
         $this->funcVerifier->verifyInvokedMultipleTimes($this->func, $times, $params);
     }

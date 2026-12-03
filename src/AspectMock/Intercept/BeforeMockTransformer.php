@@ -2,19 +2,19 @@
 namespace AspectMock\Intercept;
 use Go\Aop\Aspect;
 use Go\Instrument\Transformer\StreamMetaData;
-use Go\Instrument\Transformer\TransformerResultEnum;
-use Go\Instrument\Transformer\WeavingTransformer;
+use Go\Instrument\Transformer\TransformerResult;
+use Go\Instrument\Transformer\BaseSourceTransformer;
 use Go\ParserReflection\ReflectionFile;
 use Go\ParserReflection\ReflectionMethod;
 
-class BeforeMockTransformer extends WeavingTransformer
+class BeforeMockTransformer extends BaseSourceTransformer
 {
     protected $before = " if ((\$__am_res = __amock_before(\$this, __CLASS__, __FUNCTION__, array(%s), false)) !== __AM_CONTINUE__) return \$__am_res; ";
     protected $beforeStatic = " if ((\$__am_res = __amock_before(get_called_class(), __CLASS__, __FUNCTION__, array(%s), true)) !== __AM_CONTINUE__) return \$__am_res; ";
 
-    public function transform(StreamMetaData $metadata): TransformerResultEnum
+    public function transform(StreamMetaData $metadata): TransformerResult
     {
-        $result = TransformerResultEnum::RESULT_ABSTAIN;
+        $result = TransformerResult::Abstain;
         $reflectedFile = new ReflectionFile($metadata->uri, $metadata->syntaxTree);
         $namespaces = $reflectedFile->getFileNamespaces();
 
@@ -71,7 +71,7 @@ class BeforeMockTransformer extends WeavingTransformer
                     do {
                         if (isset($metadata->tokenStream[$tokenPosition]) && $metadata->tokenStream[$tokenPosition]->text === '{') {
                             $metadata->tokenStream[$tokenPosition]->text .= $beforeDefinition;
-                            $result = TransformerResultEnum::RESULT_TRANSFORMED;
+                            $result = TransformerResult::Transformed;
                             break;
                         }
                         $tokenPosition++;
