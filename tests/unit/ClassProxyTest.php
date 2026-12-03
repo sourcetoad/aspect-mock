@@ -4,7 +4,7 @@ use AspectMock\Proxy\ClassProxy;
 use AspectMock\Test as test;
 class ClassProxyTest extends \Codeception\PHPUnit\TestCase {
 
-    protected $class;
+    protected ClassProxy $class;
 
     public function testSimpleClassValidations()
     {

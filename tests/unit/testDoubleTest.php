@@ -1,4 +1,5 @@
 <?php
+use AspectMock\Proxy\Anything;
 use AspectMock\Test as test;
 use Test\ns1\TestPhp7Class;
 
@@ -6,7 +7,7 @@ class testDoubleTest extends \Codeception\PHPUnit\TestCase
 {
     use demo\WorkingTrait;
 
-    protected $any;
+    protected Anything $any;
 
     protected function _tearDown()
     {
